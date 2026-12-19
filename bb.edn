@@ -1,0 +1,73 @@
+{:tasks
+ {:requires ([babashka.fs :as fs]
+             [clojure.string :as str])
+  
+  :init
+    (do
+      (def current-aoc-year 2026)
+
+      (def module-path (-> (shell {:out :string} "clojure" "-Spath")
+                           :out
+                           str/trim))
+
+      (defn ns->path
+        [file-ns]
+        (-> file-ns
+            (str/replace "-" "_")
+            (str/replace "." "/")))
+
+      (defn path->ns
+        [path]
+        (-> path
+            (str/replace "_" "-")
+            (str/replace "/" ".")))
+
+      (defn test-namespaces
+        "Namespaces of all day tests for `year-str` found under `root`."
+        [year-str]
+        (let [root "test"
+              dir (fs/path root (ns->path year-str))]
+          (->> (fs/glob dir "*_test.cljc")
+               (map (fn [f]
+                      (-> (fs/relativize root f)
+                          fs/strip-ext
+                          path->ns)))
+               sort)))
+
+      (defn cljn-main-run
+        [file-ns & args]
+        (apply shell "jank"
+               "--eager" "--no-debug"
+               "--module-path" module-path
+               "run-main" file-ns
+               (when (seq args) (cons "--" args)))))
+  
+  run:cljn
+  {:doc "Runs all Advent of Code puzzles for the current year if neither a day
+        nor a year is specified."
+   :task (let [[d yr & args] *command-line-args*
+               day (some-> d parse-long)
+               year (or yr current-aoc-year)
+               year-str (str "year-" year)
+               file-ns (if day
+                         (str year-str ".day-" (format "%02d" day))
+                         (throw (ex-info "Main runner not yet implemented. Check https://github.com/shantanu-sardesai/advent-of-code/issues/1."
+                                         {:babshka/exit 1})))
+               data-file-path (str "res/" (ns->path file-ns) ".txt")
+               ;; Assuming that each puzzle will always have some or the other data
+               ;; file this is safe.
+               data (slurp data-file-path)]
+           (cljn-main-run file-ns data))}
+  
+  test:cljn
+  {:doc "Runs all tests for the Advent of Code puzzles for the current year if
+        neither a day nor a year is specified."
+   :task (let [[d yr & args] *command-line-args*
+               day (some-> d parse-long)
+               year (or yr current-aoc-year)
+               year-str (str "year-" year "-test")]
+           (if day
+             (cljn-main-run "runner" (str year-str ".day-" (format "%02d" day) "-test"))
+             (if-let [nses (seq (test-namespaces year-str))]
+               (apply cljn-main-run "runner" nses)
+               (println "No day tests found for" year))))}}}

@@ -1,0 +1,15 @@
+# Project
+res/*
+!res/year_*/
+res/year_*/*
+!res/year_*/.gitkeep
+
+# Clojure (dialects)
+.clj-kondo
+.cpcache
+.lsp
+.nrepl-port
+.jank-repl-history
+
+# Misc.
+.DS_Store
