@@ -1,5 +1,5 @@
 (ns aoc.watcher
-  (:require [aoc.common :as c]
+  (:require [aoc.affected :as affected]
             [aoc.dialects :refer [dialects]]
             [aoc.runner :as rnr]
             [aoc.ui :as ui]
@@ -26,42 +26,6 @@
   (->> (set (concat (keys before) (keys after)))
        (remove #(= (before %) (after %)))
        sort))
-
-(defn- path->target
-  "Maps a changed file to {:year y :day d} or, when unsure, {:year y}."
-  [path]
-  (let [parts (str/split path #"/")
-        [_ dir file] parts
-        year  (some->> dir (re-matches #"year_(\d+)(?:_test)?") second parse-long)
-        day   (some->> file
-                       (re-matches #"day_(\d+)(?:_test)?\.(?:cljc|clj|jank|txt)")
-                       second
-                       parse-long)]
-    (cond
-      (and year day (= 3 (count parts))) {:year year :day day}
-      year                               {:year year}
-      :else                              {:year c/current-year})))
-
-(defn- test-exists? [year day]
-  (let [year-str (str "year-" year "-test")
-        day-ns   (str year-str ".day-" (format "%02d" day) "-test")]
-    (some #{day-ns} (c/test-namespaces year-str))))
-
-(defn resolve-targets
-  "Turns changed paths into a minimal, ordered list of targets."
-  [paths]
-  (let [targets     (->> paths
-                         (map path->target)
-                         (map (fn [{:keys [year day] :as t}]
-                                (if (and day (not (test-exists? year day)))
-                                  {:year year}
-                                  t)))
-                         set)
-        whole-years (set (keep (fn [{:keys [year day]}] (when-not day year))
-                               targets))]
-    (->> targets
-         (remove (fn [{:keys [year day]}] (and day (whole-years year))))
-         (sort-by (juxt :year #(or (:day %) 0))))))
 
 (defn- target-label [dialect-id {:keys [year day]}]
   (str (name dialect-id) " test " year
@@ -115,7 +79,7 @@
           (Thread/sleep 200)
           (let [settled (snapshot)
                 paths   (changed-paths state settled)
-                targets (resolve-targets paths)]
+                targets (affected/resolve-targets paths)]
             (ui/clear-screen)
             (print-changes paths)
             (let [results (doall (for [t targets, id dialect-ids]

@@ -6,7 +6,8 @@
              [aoc.watcher :as watcher]
              [aoc.fmt :as fmt]
              [aoc.lint :as lint]
-             [aoc.gen :as gen])
+             [aoc.gen :as gen]
+             [aoc.affected :as affected])
 
   ;; clj
   watch:clj
@@ -62,6 +63,10 @@
   test:all
   {:doc  "Run tests for every year in every dialect (takes no arguments)."
    :task (cli/exec :test (keys d/dialects) :all *command-line-args*)}
+
+  test:affected
+  {:doc  "Run tests affected by git changes in every dialect: [base-ref]. Default: uncommitted changes."
+   :task (affected/run (first *command-line-args*))}
 
   fmt
   {:doc  "Format .clj/.cljc/.edn files in place. Optional paths limit the scope."

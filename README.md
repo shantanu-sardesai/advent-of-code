@@ -69,6 +69,7 @@ test:all:cljn  Run cljn tests for every year (takes no arguments).
 watch:all      Watch files and re-run the affected tests in every dialect.
 run:all        Run puzzles for every year in every dialect (takes no arguments).
 test:all       Run tests for every year in every dialect (takes no arguments).
+test:affected  Run tests affected by git changes in every dialect: [base-ref]. Default: uncommitted changes.
 fmt            Format .clj/.cljc/.edn files in place. Optional paths limit the scope.
 fmt:check      Check formatting without changing files (non-zero exit if unformatted).
 lint           Lint .clj/.cljc/.edn files with clj-kondo. Optional paths limit the scope.

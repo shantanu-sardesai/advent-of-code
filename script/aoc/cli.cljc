@@ -30,21 +30,11 @@
       (or (:exit (ex-data e))
           (throw e)))))
 
-(defn exec
-  "Entry point for every run or test task.
-
-  cmd:         :run | :test
-  dialect-ids: seq of keys of `aoc.dialects/dialects`
-  scope:       :selected (day/year args, year defaults to current) | :all (every year)
-  cli-args:    *command-line-args*
-
-  Runs every dialect/target combination even if some fail, then exits non-zero
-  if any of them failed."
-  [cmd dialect-ids scope cli-args]
-  (when (and (= scope :all) (seq cli-args))
-    (die! (str "The :all commands take no arguments, got: " (pr-str cli-args))))
-  (let [runner  (runners cmd)
-        targets (c/targets scope (c/read-in cli-args))
+(defn exec-targets
+  "Runs `cmd` for every dialect/target combination, even if some fail, then
+exits non-zero if any of them failed."
+  [cmd dialect-ids targets]
+  (let [runner (runners cmd)
         failures
         (doall
          (for [id     dialect-ids
@@ -53,13 +43,21 @@
                           (die! (str "No " (name cmd) " function registered for "
                                      (name id))))
                t      targets
-               :let   [_    (println (ui/heading (str "== " (label id cmd t))))
+               :let   [_    (println "==" (label id cmd t))
                        exit (attempt #(runner dialect-fn t))]
                :when  exit]
            [(label id cmd t) exit]))]
     (when (seq failures)
       (binding [*out* *err*]
-        (println (ui/fail "\nFailed:"))
+        (println "\nFailed:")
         (doseq [[l exit] failures]
-          (println " " l (ui/fail (str "(exit " exit ")")))))
+          (println " " l "(exit" (str exit ")"))))
       (System/exit 1))))
+
+(defn exec
+  "Entry point for the run/test tasks. See `exec-targets`.
+scope: :selected (day/year args, year defaults to current) | :all"
+  [cmd dialect-ids scope cli-args]
+  (when (and (= scope :all) (seq cli-args))
+    (die! (str "The :all commands take no arguments, got: " (pr-str cli-args))))
+  (exec-targets cmd dialect-ids (c/targets scope (c/read-in cli-args))))
