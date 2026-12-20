@@ -10,6 +10,12 @@ I use [Babashka tasks](https://book.babashka.org/#tasks) to run the puzzles &
 their corresponding tests. You will need to install Babashka (`bb`) to run the scripts
 I've written. Check the quick links below on how to install Babashka.
 
+Once you have checked-out this repository run:
+
+```sh
+bb hooks:install # Only required if you plan on modifying & pushing improvements.
+```
+
 Additionally, you'll need to provide the input data for each day's puzzle in the
 appropriate [`res/year_.*` directory](./res). The input file must follow the same
 naming convention as the corresponding source file.

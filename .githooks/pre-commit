@@ -1,0 +1,13 @@
+#!/bin/sh
+# Runs formatting + lint checks. Bypass with: git commit --no-verify
+
+if ! command -v bb >/dev/null 2>&1; then
+  echo "pre-commit: 'bb' not found on PATH, skipping checks" >&2
+  exit 0
+fi
+
+if ! bb check; then
+  echo >&2
+  echo "pre-commit: checks failed. Run 'bb fmt' to fix formatting, 'bb lint' to see lint issues." >&2
+  exit 1
+fi

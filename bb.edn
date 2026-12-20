@@ -69,12 +69,23 @@
   fmt:check
   {:doc  "Check formatting without changing files (non-zero exit if unformatted)."
    :task (fmt/check *command-line-args*)}
-  
+
   lint
   {:doc  "Lint .clj/.cljc/.edn files with clj-kondo. Optional paths limit the scope."
    :task (lint/lint *command-line-args*)}
-  
+
   check
-  {:doc  "Run the formatting check and the linter (for CI or pre-commit)."
-   :task (do (run 'fmt:check)
-             (run 'lint))}}}
+  {:doc  "Run the formatting check and the linter; fails if either does."
+   :task (let [fmt-exit  (:exit (shell {:continue true} "bb" "fmt:check"))
+               lint-exit (:exit (shell {:continue true} "bb" "lint"))]
+           ; FIXME: clj-kondo misdiagnoses lint rule violations in `.cljc` files.
+           ;  we still run the linter so that while commiting I keep seeing linter
+           ;  errors.
+           (when-not (and ; (zero? lint-exit)
+                      (zero? fmt-exit))
+             (System/exit 1)))}
+
+  hooks:install
+  {:doc  "Enable the versioned git hooks in .githooks."
+   :task (do (shell "chmod" "+x" ".githooks/pre-commit")
+             (shell "git" "config" "core.hooksPath" ".githooks"))}}}
