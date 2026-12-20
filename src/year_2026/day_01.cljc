@@ -4,12 +4,11 @@
 (defn frequent
   "Returns the n most frequent items from provided collection."
   [n col]
-  (->>
-    col
-    frequencies
-    (sort-by val >)
-    (take n)
-    keys))
+  (->> col
+       frequencies
+       (sort-by val >)
+       (take n)
+       keys))
 
 (defn common-ids
   "Since according to the elves there are a lot of contraptions,

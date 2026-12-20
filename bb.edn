@@ -3,7 +3,8 @@
  :tasks
  {:requires ([aoc.cli :as cli]
              [aoc.dialects :as d]
-             [aoc.watcher :as watcher])
+             [aoc.watcher :as watcher]
+             [aoc.fmt :as fmt])
 
   ;; clj
   watch:clj
@@ -58,4 +59,12 @@
 
   watch:all
   {:doc  "Watch files and re-run the affected tests in every dialect."
-   :task (watcher/watch (keys d/dialects))}}}
+   :task (watcher/watch (keys d/dialects))}
+
+  fmt
+  {:doc  "Format .clj/.cljc/.edn files in place. Optional paths limit the scope."
+   :task (fmt/fix *command-line-args*)}
+
+  fmt:check
+  {:doc  "Check formatting without changing files (non-zero exit if unformatted)."
+   :task (fmt/check *command-line-args*)}}}
