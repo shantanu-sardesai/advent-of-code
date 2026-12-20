@@ -1,1 +1,1 @@
-{:paths ["src" "test"]}
+{:paths ["src" "res" "test"]} ;; ClojureNative doesn't yet have support for aliases so test also needs to be added here.

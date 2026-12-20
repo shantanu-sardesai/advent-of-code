@@ -4,6 +4,23 @@
  {:requires ([aoc.cli :as cli]
              [aoc.dialects :as d])
 
+  ;; clj
+  run:clj
+  {:doc  "Run clj puzzles: [day] [year]. No args runs every day of the current year."
+   :task (cli/exec :run [:clj] :selected *command-line-args*)}
+
+  test:clj
+  {:doc  "Run clj tests: [day] [year]. No args runs every day of the current year."
+   :task (cli/exec :test [:clj] :selected *command-line-args*)}
+
+  run:all:clj
+  {:doc  "Run clj puzzles for every year (takes no arguments)."
+   :task (cli/exec :run [:clj] :all *command-line-args*)}
+
+  test:all:clj
+  {:doc  "Run clj tests for every year (takes no arguments)."
+   :task (cli/exec :test [:clj] :all *command-line-args*)}
+
   ;; cljn.
   run:cljn
   {:doc  "Run cljn puzzles: [day] [year]. No args runs every day of the current year."

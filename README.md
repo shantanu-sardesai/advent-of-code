@@ -1,6 +1,8 @@
 # Advent of Code
 
-Just me solving the Advent of Code puzzles using different Clojure dialects.
+Just me solving the Advent of Code puzzles using different Clojure dialects. The
+goal is to discover bugs (if any) in the ClojureNative compiler so that I can
+fix them and discover the edges of cross platform programming in Clojure.
 
 ### Prerequisites
 
@@ -18,7 +20,7 @@ data in `res/year_2023/day_05.txt` (including the `0` padding for the day).
 ### Commands
 
 > [!NOTE]
-> Currently, only ClojureNative scripts are supported. I'll eventually
+> Currently, only Clojure & ClojureNative scripts are supported. I'll eventually
 > add support for the remaining dialects.
 >
 > The syntax for running a specific dialect will be `<subcommand>:<dialect>`,
@@ -34,6 +36,10 @@ bb tasks
 ```txt
 The following tasks are available:
 
+run:clj        Run clj puzzles: [day] [year]. No args runs every day of the current year.
+test:clj       Run clj tests: [day] [year]. No args runs every day of the current year.
+run:all:clj    Run clj puzzles for every year (takes no arguments).
+test:all:clj   Run clj tests for every year (takes no arguments).
 run:cljn       Run cljn puzzles: [day] [year]. No args runs every day of the current year.
 test:cljn      Run cljn tests: [day] [year]. No args runs every day of the current year.
 run:all:cljn   Run cljn puzzles for every year (takes no arguments).
