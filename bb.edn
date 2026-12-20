@@ -50,6 +50,10 @@
    :task (cli/exec :test [:cljn] :all *command-line-args*)}
 
   ;; Every registered dialect.
+  watch:all
+  {:doc  "Watch files and re-run the affected tests in every dialect."
+   :task (watcher/watch (keys d/dialects))}
+
   run:all
   {:doc  "Run puzzles for every year in every dialect (takes no arguments)."
    :task (cli/exec :run (keys d/dialects) :all *command-line-args*)}
@@ -57,10 +61,6 @@
   test:all
   {:doc  "Run tests for every year in every dialect (takes no arguments)."
    :task (cli/exec :test (keys d/dialects) :all *command-line-args*)}
-
-  watch:all
-  {:doc  "Watch files and re-run the affected tests in every dialect."
-   :task (watcher/watch (keys d/dialects))}
 
   fmt
   {:doc  "Format .clj/.cljc/.edn files in place. Optional paths limit the scope."
