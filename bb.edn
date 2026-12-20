@@ -2,9 +2,14 @@
 
  :tasks
  {:requires ([aoc.cli :as cli]
-             [aoc.dialects :as d])
+             [aoc.dialects :as d]
+             [aoc.watcher :as watcher])
 
   ;; clj
+  watch:clj
+  {:doc  "Watch files and re-run the affected clj tests."
+   :task (watcher/watch [:clj])}
+
   run:clj
   {:doc  "Run clj puzzles: [day] [year]. No args runs every day of the current year."
    :task (cli/exec :run [:clj] :selected *command-line-args*)}
@@ -22,6 +27,10 @@
    :task (cli/exec :test [:clj] :all *command-line-args*)}
 
   ;; cljn.
+  watch:cljn
+  {:doc  "Watch files and re-run the affected cljn tests."
+   :task (watcher/watch [:cljn])}
+
   run:cljn
   {:doc  "Run cljn puzzles: [day] [year]. No args runs every day of the current year."
    :task (cli/exec :run [:cljn] :selected *command-line-args*)}
@@ -45,4 +54,8 @@
 
   test:all
   {:doc  "Run tests for every year in every dialect (takes no arguments)."
-   :task (cli/exec :test (keys d/dialects) :all *command-line-args*)}}}
+   :task (cli/exec :test (keys d/dialects) :all *command-line-args*)}
+
+  watch:all
+  {:doc  "Watch files and re-run the affected tests in every dialect."
+   :task (watcher/watch (keys d/dialects))}}}

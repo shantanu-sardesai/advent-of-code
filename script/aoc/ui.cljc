@@ -12,6 +12,15 @@
     (str "\u001b[" (codes style) "m" s "\u001b[0m")
     s))
 
+(defn clear-screen
+  "Clears the terminal, but only when colors/TTY are in effect."
+  []
+  (when (color?)
+    (print "\u001b[2J\u001b[H")
+    (flush)))
+
 (defn heading [s] (paint :bold (paint :cyan s)))
 (defn ok      [s] (paint :green s))
 (defn fail    [s] (paint :red s))
+(defn dim   [s] (paint :dim s))
+(defn warn  [s] (paint :yellow s))
