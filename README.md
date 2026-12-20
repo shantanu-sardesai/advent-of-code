@@ -5,7 +5,7 @@ Just me solving the Advent of Code puzzles using different Clojure dialects.
 ### Prerequisites
 
 I use [Babashka tasks](https://book.babashka.org/#tasks) to run the puzzles &
-their corresponding tests. You will need to install Babashka to run the scripts
+their corresponding tests. You will need to install Babashka (`bb`) to run the scripts
 I've written. Check the quick links below on how to install Babashka.
 
 Additionally, you'll need to provide the input data for each day's puzzle in the
@@ -25,28 +25,22 @@ data in `res/year_2023/day_05.txt` (including the `0` padding for the day).
 > while running `<subcommand>` without a dialect will execute it for all supported
 > dialects.
 
-<details>
-<summary>Show details</summary>
-
 #### List all available tasks
 
 ```sh
 bb tasks
 ```
 
-#### Run the puzzles
+```txt
+The following tasks are available:
 
-```sh
-bb run:cljn [day] [year?]   # Defaults to the latest Advent of Code year I've worked on.
+run:cljn       Run cljn puzzles: [day] [year]. No args runs every day of the current year.
+test:cljn      Run cljn tests: [day] [year]. No args runs every day of the current year.
+run:all:cljn   Run cljn puzzles for every year (takes no arguments).
+test:all:cljn  Run cljn tests for every year (takes no arguments).
+run:all        Run puzzles for every year in every dialect (takes no arguments).
+test:all       Run tests for every year in every dialect (takes no arguments).
 ```
-
-#### Run the tests
-
-```sh
-bb test:cljn [day] [year?]   # Defaults to the latest Advent of Code year I've worked on.
-```
-
-</details>
 
 ### Quick links
 

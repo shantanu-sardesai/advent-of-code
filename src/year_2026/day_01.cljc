@@ -1,6 +1,15 @@
 (ns year-2026.day-01
-  (:require [clojure.string :as str]
-            [year-2026.utils :as u]))
+  (:require [clojure.string :as str]))
+
+(defn frequent
+  "Returns the n most frequent items from provided collection."
+  [n col]
+  (->>
+    col
+    frequencies
+    (sort-by val >)
+    (take n)
+    keys))
 
 (defn common-ids
   "Since according to the elves there are a lot of contraptions,
@@ -10,7 +19,7 @@
   Takes a collection of ids and returns the 3 most frequent
   elements."
   [col]
-  (u/frequent 3 col))
+  (frequent 3 col))
 
 (defn parse-data
   [data]
