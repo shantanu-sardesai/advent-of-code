@@ -13,7 +13,21 @@ I've written. Check the quick links below on how to install Babashka.
 Once you have checked-out this repository run:
 
 ```sh
-./bin/setup.sh # Only required if you plan on modifying & pushing improvements.
+# Idempotent: safe to re-run at any time.
+#
+# - Installs babashka (`bb`) and clj-kondo if they're missing.
+# - Enables the versioned git pre-commit hook (`.githooks/`), which runs
+#   `bb check` (formatting + lint) before every commit.
+# - Runs `bb check` once and reports any issues. This is informational and
+#   doesn't make setup fail.
+# - Doubles as a doctor: warns about missing tools such as `clojure` and `jank`.
+#
+# Intentionally doesn't install the Clojure dialects themselves (`clojure`,
+# `jank`). That's left up to the user.
+./bin/setup.sh
+
+# Skip the initial `bb check`:
+./bin/setup.sh --no-check
 ```
 
 Additionally, you'll need to provide the input data for each day's puzzle in the
@@ -33,25 +47,34 @@ data in `res/year_2023/day_05.txt` (including the `0` padding for the day).
 > while running `<subcommand>` without a dialect will execute it for all supported
 > dialects.
 
-#### List all available tasks
+#### Tasks
 
 ```sh
 bb tasks
 ```
 
-```txt
 The following tasks are available:
 
+```txt
+
+watch:clj      Watch files and re-run the affected clj tests.
 run:clj        Run clj puzzles: [day] [year]. No args runs every day of the current year.
 test:clj       Run clj tests: [day] [year]. No args runs every day of the current year.
 run:all:clj    Run clj puzzles for every year (takes no arguments).
 test:all:clj   Run clj tests for every year (takes no arguments).
+watch:cljn     Watch files and re-run the affected cljn tests.
 run:cljn       Run cljn puzzles: [day] [year]. No args runs every day of the current year.
 test:cljn      Run cljn tests: [day] [year]. No args runs every day of the current year.
 run:all:cljn   Run cljn puzzles for every year (takes no arguments).
 test:all:cljn  Run cljn tests for every year (takes no arguments).
+watch:all      Watch files and re-run the affected tests in every dialect.
 run:all        Run puzzles for every year in every dialect (takes no arguments).
 test:all       Run tests for every year in every dialect (takes no arguments).
+fmt            Format .clj/.cljc/.edn files in place. Optional paths limit the scope.
+fmt:check      Check formatting without changing files (non-zero exit if unformatted).
+lint           Lint .clj/.cljc/.edn files with clj-kondo. Optional paths limit the scope.
+check          Run the formatting check and the linter; fails if either does.
+hooks:install  Enable the versioned git hooks in .githooks.
 ```
 
 ### Quick links
