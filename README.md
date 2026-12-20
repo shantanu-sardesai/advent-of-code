@@ -6,24 +6,11 @@ fix them and discover the edges of cross platform programming in Clojure.
 
 ### Prerequisites
 
-I use [Babashka tasks](https://book.babashka.org/#tasks) to run the puzzles &
-their corresponding tests. You will need to install Babashka (`bb`) to run the scripts
-I've written. Check the quick links below on how to install Babashka.
-
 Once you have checked-out this repository run:
 
 ```sh
-# Idempotent: safe to re-run at any time.
-#
-# - Installs babashka (`bb`) and clj-kondo if they're missing.
-# - Enables the versioned git pre-commit hook (`.githooks/`), which runs
-#   `bb check` (formatting + lint) before every commit.
-# - Runs `bb check` once and reports any issues. This is informational and
-#   doesn't make setup fail.
-# - Doubles as a doctor: warns about missing tools such as `clojure` and `jank`.
-#
-# Intentionally doesn't install the Clojure dialects themselves (`clojure`,
-# `jank`). That's left up to the user.
+# Idempotent: safe to re-run at any time. Intentionally doesn't install the Clojure
+# dialects themselves (`clojure`, `jank`). That's left up to the user.
 ./bin/setup.sh
 
 # Skip the initial `bb check`:
@@ -48,6 +35,9 @@ data in `res/year_2023/day_05.txt` (including the `0` padding for the day).
 > dialects.
 
 #### Tasks
+
+I use [Babashka tasks](https://book.babashka.org/#tasks) to run the puzzles &
+their corresponding tests along with a bunch of other utility scripts.
 
 ```sh
 bb tasks
@@ -82,4 +72,3 @@ hooks:install  Enable the versioned git hooks in .githooks.
 ### Quick links
 
 1. [The Advent of Code site](https://adventofcode.com).
-2. [Babashka installation](https://github.com/babashka/babashka#installation).

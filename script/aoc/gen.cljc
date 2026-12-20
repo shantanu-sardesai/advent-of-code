@@ -19,6 +19,8 @@
 (def ^:private src-template
   "(ns year-{{year}}.day-{{day}})
 
+;; Quick link: https://adventofcode.com/{{year}}/day/{{day-num}}.
+
 (defn -main
   \"Solves the day {{day}} puzzle for `data` (the puzzle input as a string).\"
   [data]
@@ -70,7 +72,7 @@
     (when-not (<= 1 day 25)
       (die! (str "Day must be between 1 and 25, got: " day)))
     (let [dd   (format "%02d" day)
-          vals {:year year :day dd}]
+          vals {:year year :day dd :day-num day}]
       (println (ui/heading (str "== gen:day " year " day " dd)))
       (write-file! (fs/path "src" (str "year_" year) (str "day_" dd ".cljc"))
                    (render src-template vals))

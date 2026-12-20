@@ -2,6 +2,16 @@
 # Idempotent project setup. Safe to run any number of times: each step checks
 # the current state first and only acts if something is missing or different.
 #
+# - Installs babashka (`bb`) and clj-kondo if they're missing.
+# - Enables the versioned git pre-commit hook (`.githooks/`), which runs
+#   `bb check` (formatting + lint) before every commit.
+# - Runs `bb check` once and reports any issues. This is informational and
+#   doesn't make setup fail.
+# - Doubles as a doctor: warns about missing tools such as `clojure` and `jank`.
+#
+# Intentionally doesn't install the Clojure dialects themselves (`clojure`,
+# `jank`). That's left up to the user.
+#
 # Usage: ./setup.sh [--no-check]
 
 set -euo pipefail

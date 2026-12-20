@@ -1,6 +1,8 @@
 (ns year-2026.day-01
   (:require [clojure.string :as str]))
 
+;; Quick link: https://adventofcode.com/2026/day/1.
+
 (defn frequent
   "Returns the n most frequent items from provided collection."
   ([n col] (frequent n > col))
