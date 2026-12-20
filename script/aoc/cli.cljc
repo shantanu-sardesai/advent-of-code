@@ -43,7 +43,7 @@ exits non-zero if any of them failed."
                           (die! (str "No " (name cmd) " function registered for "
                                      (name id))))
                t      targets
-               :let   [_    (println "==" (label id cmd t))
+               :let   [_    (println (ui/heading (str "== " (label id cmd t))))
                        exit (attempt #(runner dialect-fn t))]
                :when  exit]
            [(label id cmd t) exit]))]

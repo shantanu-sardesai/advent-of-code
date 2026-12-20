@@ -9,7 +9,6 @@
   "Calls `f` with the day namespace and data string for each selected day."
   [f {:keys [year day]}]
   (doseq [d (if day [day] (c/available-days "src" year))]
-    (println)
     (when-not day
       (println (ui/heading (str "=== day " d)))
       (println))

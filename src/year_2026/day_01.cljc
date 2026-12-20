@@ -1,5 +1,6 @@
 (ns year-2026.day-01
-  (:require [clojure.string :as str]))
+  (:require [clojure.string :as str]
+            [util.logger :as log]))
 
 ;; Quick link: https://adventofcode.com/2026/day/1.
 
@@ -45,16 +46,16 @@
   [ids]
   (let [common-ids (common-ids ids)
         answer (apply * common-ids)]
-    (println "The three common IDs:" common-ids)
-    (println "Answer part 1:" answer)
+    (log/info "The three common IDs:" common-ids)
+    (log/info "Answer part 1:" answer)
     answer))
 
 (defn answer-2
   [ids]
   (let [infrequent-ids (uncommon-ids ids)
         answer (apply * infrequent-ids)]
-    (println "The three common IDs:" infrequent-ids)
-    (println "Answer part 2:" answer)
+    (log/info "The three common IDs:" infrequent-ids)
+    (log/info "Answer part 2:" answer)
     answer))
 
 (defn -main

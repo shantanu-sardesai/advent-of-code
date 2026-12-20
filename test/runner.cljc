@@ -1,11 +1,12 @@
 (ns runner
-  (:require [clojure.test :as t]))
+  (:require [clojure.test :as t]
+            [util.logger :as log]))
 
 (defn- fail!
   "Terminates with a non-zero status so callers (bb tasks, CI, the pre-commit
   hook) can tell the tests failed."
   []
-  (println "Tests failed!")
+  (log/error "Tests failed!")
   #?(:clj     (do (shutdown-agents) ;; cljn hasn't yet ported this var.
                   (System/exit 1))
      :default (throw (ex-info "Tests failed!" {}))))
@@ -14,13 +15,13 @@
   "Runs the tests of one namespace and prints a PASSED/FAILED line for it.
   Returns the number of failures plus errors."
   [ns-sym]
-  (let [{:keys [fail error]} (t/run-tests ns-sym)
+  (let [{:keys [fail error]} (binding [log/*enabled* false]
+                               (t/run-tests ns-sym))
         bad (+ fail error)]
     (println)
-    (println (if (zero? bad)
-               (str "PASSED " ns-sym)
-               (str "FAILED " ns-sym " (" bad " failing)")))
-    (println)
+    (if (zero? bad)
+      (log/info (str "PASSED " ns-sym))
+      (log/error (str "FAILED " ns-sym " (" bad " failing)")))
     bad))
 
 (defn -main [& args]
