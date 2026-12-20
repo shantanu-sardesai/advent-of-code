@@ -5,7 +5,8 @@ res/year_*/*
 !res/year_*/.gitkeep
 
 # Clojure (dialects)
-.clj-kondo
+.clj-kondo/*
+!.clj-kondo/config.edn
 .cpcache
 .lsp
 .nrepl-port

@@ -4,7 +4,8 @@
  {:requires ([aoc.cli :as cli]
              [aoc.dialects :as d]
              [aoc.watcher :as watcher]
-             [aoc.fmt :as fmt])
+             [aoc.fmt :as fmt]
+             [aoc.lint :as lint])
 
   ;; clj
   watch:clj
@@ -67,4 +68,13 @@
 
   fmt:check
   {:doc  "Check formatting without changing files (non-zero exit if unformatted)."
-   :task (fmt/check *command-line-args*)}}}
+   :task (fmt/check *command-line-args*)}
+  
+  lint
+  {:doc  "Lint .clj/.cljc/.edn files with clj-kondo. Optional paths limit the scope."
+   :task (lint/lint *command-line-args*)}
+  
+  check
+  {:doc  "Run the formatting check and the linter (for CI or pre-commit)."
+   :task (do (run 'fmt:check)
+             (run 'lint))}}}

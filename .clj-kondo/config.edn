@@ -1,0 +1,11 @@
+{:linters {:unresolved-namespace {:level :warning}
+           :unused-binding       {:level :warning}
+           :unused-namespace     {:level :warning}}
+
+ ;; AoC days commonly define -main and unused helpers while a puzzle is in progress
+ :config-in-ns {user {:linters {:unused-private-var {:level :off}}}}
+
+ ;; Treat bb's task macros like core forms where needed
+ :lint-as {babashka.process/shell clojure.core/str}
+
+ :skip-comments true}
