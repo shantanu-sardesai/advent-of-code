@@ -56,7 +56,6 @@ bb tasks
 The following tasks are available:
 
 ```txt
-
 watch:clj      Watch files and re-run the affected clj tests.
 run:clj        Run clj puzzles: [day] [year]. No args runs every day of the current year.
 test:clj       Run clj tests: [day] [year]. No args runs every day of the current year.
@@ -74,6 +73,8 @@ fmt            Format .clj/.cljc/.edn files in place. Optional paths limit the s
 fmt:check      Check formatting without changing files (non-zero exit if unformatted).
 lint           Lint .clj/.cljc/.edn files with clj-kondo. Optional paths limit the scope.
 check          Run the formatting check and the linter; fails if either does.
+gen:day        Generate src/res/test files for a day: <day> [year]. Year defaults to the current AoC year.
+gen:year       Create the src/res/test directories for a year: [year]. Defaults to the current AoC year.
 hooks:install  Enable the versioned git hooks in .githooks.
 ```
 

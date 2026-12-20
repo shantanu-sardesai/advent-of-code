@@ -5,7 +5,8 @@
              [aoc.dialects :as d]
              [aoc.watcher :as watcher]
              [aoc.fmt :as fmt]
-             [aoc.lint :as lint])
+             [aoc.lint :as lint]
+             [aoc.gen :as gen])
 
   ;; clj
   watch:clj
@@ -84,6 +85,14 @@
            (when-not (and ; (zero? lint-exit)
                       (zero? fmt-exit))
              (System/exit 1)))}
+
+  gen:day
+  {:doc  "Generate src/res/test files for a day: <day> [year]. Year defaults to the current AoC year."
+   :task (gen/gen-day *command-line-args*)}
+
+  gen:year
+  {:doc  "Create the src/res/test directories for a year: [year]. Defaults to the current AoC year."
+   :task (gen/gen-year *command-line-args*)}
 
   hooks:install
   {:doc  "Enable the versioned git hooks in .githooks."

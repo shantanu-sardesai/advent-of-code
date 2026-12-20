@@ -56,6 +56,7 @@
     answer))
 
 (defn -main
+  "Solves the day 01 puzzle for `data` (the puzzle input as a string)."
   [data]
   (let [ids (parse-data data)]
     (answer-1 ids)
