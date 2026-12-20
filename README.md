@@ -13,7 +13,7 @@ I've written. Check the quick links below on how to install Babashka.
 Once you have checked-out this repository run:
 
 ```sh
-bb hooks:install # Only required if you plan on modifying & pushing improvements.
+./bin/setup.sh # Only required if you plan on modifying & pushing improvements.
 ```
 
 Additionally, you'll need to provide the input data for each day's puzzle in the
