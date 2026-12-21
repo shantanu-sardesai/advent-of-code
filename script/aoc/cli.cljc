@@ -49,9 +49,9 @@ exits non-zero if any of them failed."
            [(label id cmd t) exit]))]
     (when (seq failures)
       (binding [*out* *err*]
-        (println "\nFailed:")
+        (println (ui/fail "\nFailed:"))
         (doseq [[l exit] failures]
-          (println " " l "(exit" (str exit ")"))))
+          (println (ui/fail (str " " l "(exit" (str exit ")"))))))
       (System/exit 1))))
 
 (defn exec

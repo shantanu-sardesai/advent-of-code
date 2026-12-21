@@ -32,12 +32,12 @@
 (def ^:private test-template
   "(ns year-{{year}}-test.day-{{day}}-test
   (:require [clojure.test :as t :refer [deftest is]]
-            [year-{{year}}.day-{{day}} :as d]))
+            [year-{{year}}.day-{{day}} :as d{{day-num}}]))
 
 ;; Replace ::todo with the expected answer.
 (deftest test-day-{{day}}
   (let [data-str \" \"]
-    (is (= ::todo (d/-main data-str)))))
+    (is (= ::todo (d{{day-num}}/-main data-str)))))
 ")
 
 (defn- write-file!

@@ -1,5 +1,5 @@
-{:paths ["src" "res" "test"]
+{:paths ["src" "res" "test"] ;; ClojureNative doesn't yet have support for aliases so test also needs to be added here.
  :aliases {:fmt {:extra-deps {dev.weavejester/cljfmt {:mvn/version "0.16.0"}}
                  :main-opts  ["-m" "cljfmt.main"]}
            :lint {:extra-deps {clj-kondo/clj-kondo {:mvn/version "2026.12.07"}}
-                  :main-opts  ["-m" "clj-kondo.main"]}}} ;; ClojureNative doesn't yet have support for aliases so test also needs to be added here.
+                  :main-opts  ["-m" "clj-kondo.main"]}}}
