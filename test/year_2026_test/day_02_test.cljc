@@ -12,7 +12,8 @@
 
 (deftest test-day-02-part-2
   (testing "long walk"
-    (is (= 32 (d2/answer-2 "rybryb")))
-    (is (= 33 (d2/answer-2 "vrvbvg")))
-    (is (= 55 (d2/answer-2 "groovyyoyo")))
-    (is (= 103 (d2/answer-2 "roygbvroygbvroygbv")))))
+    (let [max-wlk (comp d2/answer-2 d2/parse-data)]
+      (is (= 32 (max-wlk "rybryb")))
+      (is (= 33 (max-wlk "vrvbvg")))
+      (is (= 55 (max-wlk "groovyyoyo")))
+      (is (= 103 (max-wlk "roygbvroygbvroygbv"))))))

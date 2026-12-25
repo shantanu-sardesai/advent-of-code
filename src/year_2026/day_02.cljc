@@ -60,17 +60,23 @@
 (defn find-maximum
   [from waypoint-count]
   (let [farthest (relative-maximum from)]
-    (some #(pos? (waypoint-count %)) farthest)))
+    (some #(when (pos? (waypoint-count % 0)) %) farthest)))
 
 (defn maximise
   [data]
-  (let [program (map (comp weights keyword) data)]
+  (let [program (map keyword data)
+        consumed (comp zero? #(apply + %) vals)]
     (loop [waypoint-count (frequencies program)
            maximised [:r]] ; Since the bot always starts at red (r) we add it first.
-      (let [prev (last maximised)
-            cur (find-maximum prev waypoint-count)]
-        (recur (assoc waypoint-count cur (dec (waypoint-count cur)))
-               (conj maximised cur))))))
+      (if (consumed waypoint-count)
+        maximised
+        (let [prev (last maximised)
+              cur (find-maximum prev waypoint-count)
+              cnt (if (contains? waypoint-count cur)
+                    (dec (waypoint-count cur))
+                    0)]
+          (recur (assoc waypoint-count cur cnt)
+                 (conj maximised cur)))))))
 
 (comment
   (sorted-map :a 5 :b 2)
@@ -79,12 +85,18 @@
   (println weights)
   (println relative-maximum)
 
+  ((comp zero? #(apply + %) vals) {:k 1 :v 2 :z -3})
+
   (let [cnt (count weights)
         cyc (cycle (map inv-weights (range 1 (inc cnt))))]
     (take cnt (drop cnt cyc)))
 
   (let [wlk (comp maximise parse-data)]
-    (wlk "rybryb"))
+    (wlk "vrvbvg"))
+
+  (let [f (relative-maximum :r)
+        waypoint-count {:r 2, :y 2, :b 2}]
+    (map #(pos? (waypoint-count % 0)) f))
 
   (require '[clojure.repl :as r])
   (r/doc conj)
@@ -92,7 +104,12 @@
 
 (defn answer-2
   [program]
-  (maximise program))
+  (let [maximised-path (maximise program)
+        maximised-path' (drop 1 maximised-path) ; We need to drop the first `:r` since `walk` will add it back.
+        distance (walk (map name maximised-path'))]
+    (log/info "The maximised path:" maximised-path)
+    (log/info "Answer:" distance)
+    distance))
 
 (defn -main
   "Solves the day 02 puzzle for `data` (the puzzle input as a string)."
