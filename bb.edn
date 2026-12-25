@@ -11,7 +11,7 @@
 
   ;; clj.
   nrepl:clj
-  {:doc  "Start a Clojure nREPL server: [port]."
+  {:doc  "Start a clj nREPL server: [port]."
    :task ((get-in d/dialects [:clj :nrepl]) (first *command-line-args*))}
 
   watch:clj
@@ -36,7 +36,7 @@
 
   ;; cljn.
   nrepl:cljn
-  {:doc  "Start a ClojureNative nREPL server: [port]."
+  {:doc  "Start a cljn nREPL server: [port]."
    :task ((get-in d/dialects [:cljn :nrepl]) (first *command-line-args*))}
 
   watch:cljn
