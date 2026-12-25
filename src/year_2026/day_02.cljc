@@ -78,30 +78,6 @@
           (recur (assoc waypoint-count cur cnt)
                  (conj maximised cur)))))))
 
-(comment
-  (sorted-map :a 5 :b 2)
-  (sorted-map-by (fn [k v] k) :a 5 :b 2)
-
-  (println weights)
-  (println relative-maximum)
-
-  ((comp zero? #(apply + %) vals) {:k 1 :v 2 :z -3})
-
-  (let [cnt (count weights)
-        cyc (cycle (map inv-weights (range 1 (inc cnt))))]
-    (take cnt (drop cnt cyc)))
-
-  (let [wlk (comp maximise parse-data)]
-    (wlk "vrvbvg"))
-
-  (let [f (relative-maximum :r)
-        waypoint-count {:r 2, :y 2, :b 2}]
-    (map #(pos? (waypoint-count % 0)) f))
-
-  (require '[clojure.repl :as r])
-  (r/doc conj)
-  (r/doc vec))
-
 (defn answer-2
   [program]
   (let [maximised-path (maximise program)
