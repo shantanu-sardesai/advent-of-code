@@ -9,7 +9,11 @@
              [aoc.gen :as gen]
              [aoc.affected :as affected])
 
-  ;; clj
+  ;; clj.
+  nrepl:clj
+  {:doc  "Start a Clojure nREPL server: [port]."
+   :task ((get-in d/dialects [:clj :nrepl]) (first *command-line-args*))}
+
   watch:clj
   {:doc  "Watch files and re-run the affected clj tests."
    :task (watcher/watch [:clj])}
@@ -31,6 +35,10 @@
    :task (cli/exec :test [:clj] :all *command-line-args*)}
 
   ;; cljn.
+  nrepl:cljn
+  {:doc  "Start a ClojureNative nREPL server: [port]."
+   :task ((get-in d/dialects [:cljn :nrepl]) (first *command-line-args*))}
+
   watch:cljn
   {:doc  "Watch files and re-run the affected cljn tests."
    :task (watcher/watch [:cljn])}

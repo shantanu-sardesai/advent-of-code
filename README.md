@@ -46,11 +46,13 @@ bb tasks
 The following tasks are available:
 
 ```txt
+nrepl:clj      Start a Clojure nREPL server: [port].
 watch:clj      Watch files and re-run the affected clj tests.
 run:clj        Run clj puzzles: [day] [year]. No args runs every day of the current year.
 test:clj       Run clj tests: [day] [year]. No args runs every day of the current year.
 run:all:clj    Run clj puzzles for every year (takes no arguments).
 test:all:clj   Run clj tests for every year (takes no arguments).
+nrepl:cljn     Start a ClojureNative nREPL server: [port].
 watch:cljn     Watch files and re-run the affected cljn tests.
 run:cljn       Run cljn puzzles: [day] [year]. No args runs every day of the current year.
 test:cljn      Run cljn tests: [day] [year]. No args runs every day of the current year.

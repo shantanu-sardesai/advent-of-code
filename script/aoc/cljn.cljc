@@ -10,3 +10,7 @@
          "--module-path" @module-path
          "run-main" file-ns
          (when (seq args) (cons "--" args))))
+
+(defn nrepl
+  [& args]
+  (apply main-run 'aoc.nrepl args))
